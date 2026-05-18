@@ -1,0 +1,38 @@
+{% load static %}
+<header class="bg-white shadow">
+  <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+    <a href="{% url 'store:home' %}" class="flex items-center gap-3">
+      <img src="{% static 'images/logo.png' %}" alt="logo" class="h-10 w-10 rounded-full object-cover" />
+      <span class="text-xl font-semibold">FarmFresh</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-6">
+      <a href="{% url 'store:home' %}" class="hover:text-green-700">Home</a>
+      <a href="{% url 'store:home' %}" class="hover:text-green-700">Shop</a>
+
+      {% if user.is_authenticated %}
+        {% if user.farmer_profile %}
+          <a href="{% url 'store:farmer_dashboard' %}" class="hover:text-green-700">Farmer Dashboard</a>
+          <a href="{% url 'store:farmer_product_list' %}" class="hover:text-green-700">My Products</a>
+        {% else %}
+          <a href="{% url 'store:buyer_dashboard' %}" class="hover:text-green-700">Buyer Dashboard</a>
+          <a href="{% url 'store:order_history' %}" class="hover:text-green-700">My Orders</a>
+          <a href="{% url 'store:view_cart' %}" class="text-green-600 font-medium">Cart (<span id="cart-count">{{ cart_count }}</span>)</a>
+        {% endif %}
+        <span class="ml-4 text-gray-700">Hi, {{ user.username }}</span>
+        <form method="post" action="{% url 'store:logout' %}" class="inline ml-2">
+          {% csrf_token %}
+          <button type="submit" class="text-sm text-red-600">Logout</button>
+        </form>
+      {% else %}
+        <a href="{% url 'store:view_cart' %}" class="text-green-600 font-medium">Cart (<span id="cart-count">{{ cart_count }}</span>)</a>
+        <a href="{% url 'store:login' %}" class="ml-4 text-gray-700">Login</a>
+        <a href="{% url 'store:register' %}" class="ml-2 text-sm text-green-600">Register</a>
+      {% endif %}
+    </nav>
+
+    <div class="md:hidden">
+      <button id="menu-toggle" class="text-gray-600">Menu</button>
+    </div>
+  </div>
+</header>

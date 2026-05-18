@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+
+  <div class="max-w-4xl mx-auto bg-white rounded shadow-sm overflow-hidden">
+    <div class="md:flex">
+      <div class="md:w-1/2">
+        {% if product.image %}
+          <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-full object-cover" />
+        {% else %}
+          <div class="w-full h-64 bg-green-100 flex items-center justify-center text-green-700">No image</div>
+        {% endif %}
+      </div>
+      <div class="md:w-1/2 p-6">
+        <h2 class="text-2xl font-bold">{{ product.name }}</h2>
+        <p class="text-sm text-gray-600 mt-1">By {{ product.farmer.user.get_full_name|default:product.farmer.user.username }}</p>
+        <div class="mt-4 text-2xl font-semibold text-green-700">${{ product.price }}</div>
+        <div class="mt-4 text-gray-700">{{ product.description }}</div>
+
+        <div class="mt-6">
+          <div class="flex items-center gap-3">
+            <input
+              type="number"
+              min="1"
+              value="1"
+              class="w-20 border rounded px-2 py-2 quantity-input"
+              id="qty-product-{{ product.id }}"
+            />
+            <button
+              class="add-to-cart-btn bg-green-600 text-white px-5 py-2 rounded"
+              data-product-id="{{ product.id }}"
+              data-quantity-input-id="qty-product-{{ product.id }}"
+            >
+              Add to cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

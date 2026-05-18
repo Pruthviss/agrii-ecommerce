@@ -1,0 +1,28 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Farmer E‑Commerce</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  </head>
+  <body
+    class="bg-gray-50 text-gray-800"
+    data-add-to-cart-url="{% url 'store:add_to_cart' %}"
+    data-cart-url="{% url 'store:view_cart' %}"
+  >
+    {% include 'partials/nav.html' %}
+
+    <main class="min-h-[70vh] container mx-auto px-4 py-8">
+      {% block content %}{% endblock %}
+    </main>
+
+    <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+    {% include 'partials/footer.html' %}
+
+    <script src="{% static 'js/cart.js' %}"></script>
+  </body>
+</html>

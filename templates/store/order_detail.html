@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded shadow">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-xl font-semibold">Order #{{ order.pk }}</h2>
+      <span class="text-sm px-3 py-1 rounded-full {% if order.status == 'COMPLETED' %}bg-green-100 text-green-800{% elif order.status == 'CANCELLED' %}bg-red-100 text-red-800{% elif order.status == 'PROCESSING' %}bg-blue-100 text-blue-800{% else %}bg-amber-100 text-amber-800{% endif %}">
+        {{ order.get_status_display }}
+      </span>
+    </div>
+
+    <p class="text-sm text-gray-600">Placed on {{ order.created_at }}</p>
+
+    <div class="mt-6">
+      <h3 class="font-semibold mb-2">Items</h3>
+      <ul class="divide-y">
+        {% for item in order.items.all %}
+          <li class="py-3 flex justify-between">
+            <span>{{ item.product.name|default:'Deleted product' }} x {{ item.quantity }}</span>
+            <span>₹{{ item.price }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="mt-6 text-right">
+      <div class="text-lg font-semibold">Total: ₹{{ order.total_price }}</div>
+    </div>
+  </div>
+{% endblock %}

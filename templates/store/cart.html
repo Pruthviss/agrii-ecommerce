@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded shadow">
+    <h2 class="text-xl font-semibold mb-4">Your Cart</h2>
+    <div id="cart-items-section" class="{% if not cart.items.exists %}hidden{% endif %}">
+      <table class="w-full">
+        <thead>
+          <tr class="text-left text-sm text-gray-600">
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Subtotal</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in cart.items.all %}
+          <tr class="border-t" data-cart-row-id="{{ item.id }}">
+            <td class="py-3">{{ item.product.name }}</td>
+            <td>
+              <div class="inline-flex items-center border rounded overflow-hidden">
+                <button type="button" class="px-3 py-1 bg-gray-100 hover:bg-gray-200 cart-qty-decrement" data-item-id="{{ item.id }}" data-qty-input-id="cart-item-qty-{{ item.id }}" aria-label="Decrease quantity">-</button>
+                <input type="number" min="1" value="{{ item.quantity }}" class="w-16 text-center border-x px-2 py-1 cart-item-qty" id="cart-item-qty-{{ item.id }}" />
+                <button type="button" class="px-3 py-1 bg-gray-100 hover:bg-gray-200 cart-qty-increment" data-item-id="{{ item.id }}" data-qty-input-id="cart-item-qty-{{ item.id }}" aria-label="Increase quantity">+</button>
+              </div>
+            </td>
+            <td>₹{{ item.product.price }}</td>
+            <td class="cart-item-subtotal">₹{{ item.subtotal }}</td>
+            <td>
+              <div class="flex gap-2">
+                <button class="cart-update-btn bg-blue-600 text-white px-3 py-1 rounded text-sm" data-item-id="{{ item.id }}" data-qty-input-id="cart-item-qty-{{ item.id }}" data-update-url="{% url 'store:update_cart_item' item.id %}">Update</button>
+                <button class="cart-remove-btn bg-red-600 text-white px-3 py-1 rounded text-sm" data-item-id="{{ item.id }}" data-remove-url="{% url 'store:remove_cart_item' item.id %}">Remove</button>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div class="mt-4 text-right">
+        <div class="text-lg font-semibold">Total: ₹<span id="cart-total">{{ cart.total_price }}</span></div>
+        <div class="mt-3">
+          <a id="checkout-btn" href="{% url 'store:checkout' %}" class="bg-green-600 text-white px-4 py-2 rounded inline-block">Proceed to Checkout</a>
+        </div>
+      </div>
+    </div>
+    <p id="cart-empty-message" class="{% if cart.items.exists %}hidden{% endif %}">Your cart is empty.</p>
+  </div>
+{% endblock %}

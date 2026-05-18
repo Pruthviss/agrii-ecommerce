@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded shadow">
+    <h2 class="text-xl font-semibold mb-4">Checkout</h2>
+    <div>
+      <h3 class="font-semibold">Order summary</h3>
+      <ul class="mt-2">
+        {% for item in cart.items.all %}
+          <li class="flex justify-between py-2 border-b">
+            <span>{{ item.product.name }} x {{ item.quantity }}</span>
+            <span>${{ item.subtotal }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+      <div class="mt-4 text-right text-lg font-semibold">Total: ${{ cart.total_price }}</div>
+    </div>
+
+    <form method="post" class="mt-6">
+      {% csrf_token %}
+      <p class="text-sm text-gray-600">By placing the order you agree to our terms. (This is a demo checkout.)</p>
+      <div class="mt-4">
+        <button class="bg-green-600 text-white px-4 py-2 rounded">Place Order</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}
